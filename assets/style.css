@@ -1,0 +1,95 @@
+/* ===== Charte validée : palette B (issue de la signature mail) ===== */
+:root{color-scheme:light;
+  --blue:#2563b0;   /* nom */
+  --orange:#f07c24; /* fonction */
+  --gray:#4b5563;   /* laboratoire */
+  --ink:#1c2430;--bg:#fff;--tint:#ecf3fc;--warm:#fff1e5;--line:#e4e8ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.12;color:var(--blue);margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+h3{font-size:22px}
+a{color:var(--blue)}a:hover{color:var(--orange)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;flex:none}
+.logo strong{font:700 20px "Source Serif 4",serif;color:var(--blue)}
+.logo small{font-size:12.5px;color:var(--orange);font-weight:600}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:9px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;transition:background .2s,color .2s}
+nav a:hover{background:var(--tint);color:var(--blue)}
+nav a.cur{background:var(--blue);color:#fff}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--blue);cursor:pointer;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+header.open .menu-btn span{background:transparent}
+header.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+header.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:760px){
+  header .wrap{height:auto;flex-wrap:wrap;gap:4px 12px;padding-top:8px;padding-bottom:6px}
+  .logo strong{font-size:18px}
+  .logo small{font-size:12px}
+  .menu-btn{display:none}
+  nav{width:100%;margin:0 -4px;gap:6px;padding:2px 0 4px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav a{padding:7px 12px;font-size:14px;background:var(--tint)}
+  nav a.cur{background:var(--blue)}
+}
+
+/* Page title band (inner pages) */
+.ptitle{background:linear-gradient(180deg,var(--tint),var(--bg));padding:52px 0 28px}
+.ptitle h1{font-size:clamp(36px,5vw,52px);margin-bottom:10px}
+.ptitle p{margin:0;max-width:64ch;color:var(--gray);font-size:17px}
+.jump{display:flex;gap:8px;overflow-x:auto;margin-top:22px;padding-bottom:4px}
+.jump a{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}
+.jump a:hover{border-color:var(--orange);color:var(--orange)}
+
+/* Shared bits */
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:2px solid var(--blue);color:var(--blue);background:#fff;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px);color:var(--orange);border-color:var(--orange)}
+.btn.main{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.main:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.more{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;text-decoration:none;color:var(--orange)}
+.card{background:#fff;border-radius:20px;padding:26px;border:1px solid var(--line);border-top:5px solid var(--orange);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(37,99,176,.14)}
+.card p{margin:0;color:var(--gray);font-size:15.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pill{display:inline-block;background:var(--warm);color:var(--orange);font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tagrow span{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--blue)}
+.tint{background:var(--tint)}
+.note{font-size:13px;color:var(--gray)}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+
+/* Offers band */
+.band{background:var(--warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.band h2{margin:0 0 6px;color:var(--orange)}
+.band p{margin:0;max-width:60ch}
+
+/* Footer */
+footer{background:var(--tint);padding:52px 0 28px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h3{font-size:21px;margin-bottom:10px}
+footer p{margin:0 0 4px;font-size:15px;color:var(--gray)}
+footer ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:2}
+.fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--gray)}
+@media(max-width:840px){footer .wrap{grid-template-columns:1fr}}
+
+footer .inline{line-height:1.9}
+footer .inline a{white-space:nowrap}
+
+.joinbar{background:var(--orange);text-align:center;font-size:13.5px;padding:6px 12px}
+.joinbar a{color:#fff;text-decoration:none}
+.joinbar a:hover{text-decoration:underline}
+.joinbar b{background:#fff;color:var(--orange);border-radius:999px;padding:1px 9px;margin-right:4px}
+@media(max-width:760px){.joinbar{font-size:12px}}
+@media print{.joinbar{display:none!important}}

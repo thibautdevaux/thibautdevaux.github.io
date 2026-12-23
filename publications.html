@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — Thibaut Devaux</title>
+<meta name="claude:search" content="Publications page of an acoustics researcher's website: the five latest entries loaded automatically from the HAL open archive, then the full numbered list by category (articles, patents, proceedings, conferences, talks), with highlighted cards for selected papers and Editors' Suggestion or cover badges.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="description" content="Publications of Thibaut Devaux: journal articles, patents, proceedings, conferences and invited seminars, with DOI and HAL links.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<section class="ptitle"><div class="wrap">
+  <h1>Publications</h1>
+  <p>The latest entries come straight from the HAL open archive; the full list below is organised by category.</p>
+  <div class="jump" id="jump"><a href="#latest">Latest from HAL</a></div>
+  <div class="tfilter" id="tfilter"></div>
+</div></section>
+
+<style>
+.tfilter{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.tfilter .lb{font-size:13px;color:var(--gray);font-weight:600;margin-right:4px}
+.tfilter button{display:inline-flex;align-items:center;gap:7px;font:600 13.5px Inter,sans-serif;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tfilter button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tfilter button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.inv{display:inline-block;background:var(--orange);color:#fff;font:700 11.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:middle}
+.grp{font:600 15px Inter,sans-serif;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.tg{display:inline-flex;gap:5px;margin-right:6px;vertical-align:middle}
+.tg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ref,.hl{padding-left:4px}
+.cat.empty,.ref[hidden],.hl[hidden]{display:none!important}
+</style>
+<style>
+.latest{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.latest li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:14px 18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.yr{font:700 20px "Source Serif 4",serif;color:var(--orange)}
+.t{font-weight:600;line-height:1.4}
+.a{color:var(--gray);font-size:14.5px;margin-top:3px}.a b{color:var(--ink)}
+.v{font-size:14.5px;font-style:italic;color:var(--gray)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.links a,.links span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;text-decoration:none;background:var(--tint);color:var(--blue)}
+.links a.hal{background:var(--warm);color:var(--orange)}
+.links span.b{background:var(--orange);color:#fff}
+.cat{margin-top:44px}
+.cat h2{font-size:clamp(24px,3vw,30px);display:flex;align-items:center;gap:12px}
+.cat h2::after{content:"";flex:1;height:2px;background:var(--line)}
+.ref{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.ref .n{font-weight:700;color:var(--gray);font-size:14px;padding-top:2px}
+.hl{display:grid;grid-template-columns:52px 210px minmax(0,1fr);gap:16px;padding:16px;margin:10px 0;border:2px solid var(--orange);border-radius:18px;background:var(--warm)}
+.hl .fig{border-radius:12px;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;background:#fff;color:var(--blue);font:700 13px Inter,sans-serif;text-align:center;padding:8px}
+.hl .fig img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.star{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--orange);color:#fff;margin-bottom:6px}
+.msg{padding:12px 16px;border-radius:12px;background:var(--warm);font-size:14px;margin-top:10px}
+@media(max-width:640px){.hl{grid-template-columns:1fr}.hl .fig{max-width:260px}.ref{grid-template-columns:44px minmax(0,1fr)}.latest li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="latest" style="padding-top:24px"><div class="wrap">
+  <h2 style="font-size:clamp(24px,3vw,30px)">Latest from HAL</h2>
+  <ul class="latest" id="hal"><li class="note">Loading from HAL…</li></ul>
+  <div id="halmsg"></div>
+  <a class="more" href="https://cv.hal.science/thibaut-devaux">My HAL CV →</a>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap" id="cats"></div></section>
+
+<script src="assets/site.js"></script>
+<script>
+{
+/* 1) Les 5 dernières publications : automatiques depuis HAL (idHAL ci-dessous) */
+const ID_HAL = "thibaut-devaux";
+const url = "https://api.archives-ouvertes.fr/search/?q=authIdHal_s:" + ID_HAL +
+  "&fl=title_s,authFullName_s,journalTitle_s,conferenceTitle_s,producedDateY_i,doiId_s,halId_s" +
+  "&sort=producedDate_tdate desc&rows=5&wt=json";
+const bold = a => /devaux/i.test(a) ? `<b>${esc(a)}</b>` : esc(a);
+fetch(url).then(r => r.json()).then(j => {
+  document.getElementById("hal").innerHTML = j.response.docs.map(d => `<li><div class="yr">${esc(d.producedDateY_i)}</div><div>
+    <div class="t">${esc((d.title_s || [""])[0])}</div>
+    <div class="a">${(d.authFullName_s || []).map(bold).join(", ")}</div>
+    <div class="v">${esc(d.journalTitle_s || d.conferenceTitle_s || "")}</div>
+    <div class="links">${d.doiId_s ? `<a href="https://doi.org/${esc(d.doiId_s)}">DOI</a>` : ""}<a class="hal" href="https://hal.science/${esc(d.halId_s)}">HAL</a></div></div></li>`).join("");
+}).catch(() => {
+  document.getElementById("hal").innerHTML = "";
+  document.getElementById("halmsg").innerHTML = `<div class="msg">The latest HAL entries could not be loaded right now — see the full list below or the HAL CV.</div>`;
+});
+
+/* 2) Liste complète : data/publications.json (reprise du Wix). "highlight": true = carte mise en avant */
+const name = s => esc(s).replace(/(T\. Devaux|Thibaut Devaux)/g, "<b>$1</b>");
+const links = p => `<div class="links">${p.badge ? `<span class="b">${esc(p.badge)}</span>` : ""}${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI</a>` : ""}${p.hal ? `<a class="hal" href="https://hal.science/${esc(p.hal)}">HAL</a>` : ""}${p.url ? `<a href="${esc(p.url)}">Read</a>` : ""}</div>`;
+const inv = p => p.invited ? `<span class="inv">Invited</span>` : "";
+const line = p => p.title
+  ? `${name(p.authors)}, <span class="t">${esc(p.title)}</span>, <i>${esc(p.venue)}</i>`
+  : name(p.text);
+/* Code couleur par thème : "topics" dans data/publications.json (radiation, eat, polymers, saw, diode) */
+const TOPICS = {radiation:["Radiation pressure","#2563b0"], eat:["Sub-wavelength imaging","#f07c24"], polymers:["Ultrasound & polymers","#16a34a"], saw:["Flexible SAW","#7c3aed"], diode:["Acoustic diode","#6b7280"]};
+const tg = p => (p.topics || []).length ? `<span class="tg" title="${esc(p.topics.map(t => TOPICS[t][0]).join(", "))}">${p.topics.map(t => `<i style="background:${TOPICS[t][1]}"></i>`).join("")}</span>` : "";
+const st = p => (p.topics || []).length ? ` data-t="${esc(p.topics.join(" "))}" style="--c:${TOPICS[p.topics[0]][1]}"` : "";
+const ref = p => p.highlight
+  ? `<div class="hl"${st(p)}><span class="n" style="font-weight:700;color:var(--orange)">${esc(p.ref)}</span>
+      <div class="fig"${p.imgbg ? ` style="background:${esc(p.imgbg)};padding:0"` : ""}>${p.img ? `<img src="${esc(p.img)}" alt="">` : esc(p.venue.split(/\s\d/)[0])}</div>
+      <div><span class="star">★ Highlight</span><div>${tg(p)}${inv(p)}${line(p)}</div>${links(p)}</div></div>`
+  : `<div class="ref"${st(p)}><span class="n">${esc(p.ref)}</span><div>${tg(p)}${inv(p)}${line(p)}${(p.badge || p.doi || p.url || p.hal) ? links(p) : ""}</div></div>`;
+fetch("data/publications.json").then(r => r.json()).then(cats => {
+  const SHORT = {articles:"Articles", patents:"Patents", proceedings:"Proceedings", intconf:"International conferences", natconf:"National conferences", talks:"Invited seminars", outreach:"Popular science"};
+  document.getElementById("jump").insertAdjacentHTML("beforeend", cats.map(c => `<a href="#${c.id}">${esc(SHORT[c.id] || c.title)}</a>`).join(""));
+  document.getElementById("cats").innerHTML = cats.map(c => `<div class="cat" id="${c.id}"><h2>${esc(c.title)}</h2>${c.items.map((p, i) => (p.group && p.group !== (c.items[i - 1] || {}).group ? `<h3 class="grp">${esc(p.group)}</h3>` : "") + ref(p)).join("")}</div>`).join("");
+  const bar = document.getElementById("tfilter");
+  bar.innerHTML = `<span class="lb">Filter by topic:</span>` + Object.entries(TOPICS).filter(([k]) => cats.some(c => c.items.some(p => (p.topics || []).includes(k))))
+    .map(([k, [n, c]]) => `<button data-k="${k}" style="--c:${c}"><i style="background:${c}"></i>${esc(n)}</button>`).join("");
+  const apply = k => {
+    bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    document.querySelectorAll("#cats .ref, #cats .hl").forEach(e => e.hidden = !!k && !(e.dataset.t || "").split(" ").includes(k));
+    document.querySelectorAll("#cats .cat").forEach(c => c.classList.toggle("empty", !c.querySelector(".ref:not([hidden]), .hl:not([hidden])")));
+    document.querySelectorAll("#cats .grp").forEach(g => { let n = g.nextElementSibling, any = false; while (n && !n.matches(".grp")) { if (!n.hidden) any = true; n = n.nextElementSibling; } g.hidden = !any; });
+  };
+  let cur = new URLSearchParams(location.search).get("topic") || "";
+  bar.onclick = e => { const b = e.target.closest("button"); if (!b) return; cur = cur === b.dataset.k ? "" : b.dataset.k; apply(cur); };
+  if (cur) { apply(cur); document.getElementById("cats").scrollIntoView(); }
+});
+}
+</script>
+</body>
+</html>

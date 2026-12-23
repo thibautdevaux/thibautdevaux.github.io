@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research topics — Thibaut Devaux</title>
+<meta name="claude:search" content="Research topics page of an acoustics researcher's website, with one illustrated section per topic: acoustic radiation pressure, extraordinary transmission and sub-wavelength imaging, ultrasound and polymers, flexible surface acoustic wave devices, and earlier work on acoustic diodes. Each section lists keywords, projects and partners.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="description" content="Research topics of Thibaut Devaux: acoustic radiation pressure, extraordinary acoustic transmission and sub-wavelength imaging, ultrasound and polymers, flexible surface acoustic wave devices.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<section class="ptitle"><div class="wrap">
+  <h1>Research topics</h1>
+  <p>My work explores how acoustic waves interact with complex media, and how to turn these interactions into tools: contactless shaping of liquids, sub-wavelength imaging, ultrasonic monitoring of polymers and flexible sensors.</p>
+  <div class="jump" id="jump"></div>
+</div></section>
+
+<style>
+.topic{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start;padding:48px 0;border-bottom:1px solid var(--line)}
+.topic:nth-child(even){grid-template-columns:minmax(0,1fr) 300px}.topic:nth-child(even) .figw{order:2}
+.fig{border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center;border:1px solid var(--line);overflow:hidden;margin:0}
+.fig{position:relative}.fig img,.fig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.fig img.on,.fig video.on{opacity:1}
+.fig svg{width:60%;height:60%}
+.topic h2{margin-bottom:12px}
+.topic p{color:var(--ink);margin:0 0 12px;max-width:64ch}
+.past{display:inline-block;background:#eef0f3;color:var(--gray);font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.meta{display:grid;gap:10px;margin-top:16px;font-size:15px}
+.meta div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.meta b{color:var(--gray);font-weight:600}
+.plink{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--c);text-decoration:none}.plink:hover{text-decoration:underline}.plink i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cap{font-size:13px;color:var(--gray);line-height:1.4;margin:8px 4px 0;min-height:3.6em}
+.more-d{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.more-d summary{cursor:pointer;font-weight:600;color:var(--blue)}.more-d p{font-size:15px}.more-d .kr{font-weight:600;color:var(--gray);margin:12px 0 4px}.more-d ul{margin:0;padding-left:20px;font-size:14.5px}.more-d li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+@media(max-width:840px){.topic,.topic:nth-child(even){grid-template-columns:1fr;gap:22px}.figw{max-width:340px}.topic:nth-child(even) .figw{order:0}.meta div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section style="padding-top:0"><div class="wrap" id="topics"></div></section>
+
+<script src="assets/site.js"></script>
+<script>
+{
+const PCOL = {radiation:"#2563b0", eat:"#f07c24", polymers:"#16a34a", saw:"#7c3aed", diode:"#6b7280"};
+/* Un thème = une entrée. Pour une image : mettre le fichier dans assets/img et renseigner "img". */
+const ICON = {
+  radiation: `<path d="M8 70 Q22 50 36 70 T64 70 T92 70" fill="none" stroke="#2563b0" stroke-width="4"/><path d="M50 14v40M40 26l10-12 10 12" fill="none" stroke="#f07c24" stroke-width="5"/>`,
+  polymers: `<path d="M12 42c12 0 12 12 25 12s13 12 25 12 13 12 26 12" fill="none" stroke="#2563b0" stroke-width="4"/><path d="M12 60c12 0 12 12 25 12" fill="none" stroke="#4b5563" stroke-width="4"/><circle cx="74" cy="30" r="10" fill="none" stroke="#f07c24" stroke-width="5"/>`,
+  diode: `<path d="M10 50h30" stroke="#2563b0" stroke-width="4"/><path d="M40 30v40l30-20z" fill="#f07c24"/><path d="M70 30v40M70 50h20" stroke="#2563b0" stroke-width="4"/>`
+};
+const TOPICS = [
+  {id:"radiation", title:"Acoustic radiation pressure", every:4500, imgs:["assets/img/radiation-interface.jpg||Deformation induced at a water–air interface by ultrasound (credits: F. Sisombat)","assets/img/radiation-heart.mp4||A beating heart drawn on water by acoustic radiation pressure (credits: F. Sisombat)","assets/img/radiation-drop.jpg||A drop tries to escape the acoustic radiation force (credits: F. Sisombat)"], alt:"Deformation of a water–air interface by ultrasound (credits: F. Sisombat)",
+   text:["Intense ultrasound exerts a steady force on the interface between two media. We use this radiation pressure to deform a water–air interface without any contact, and to control in real time how it reflects another acoustic wave.",
+         "The goal is a new family of programmable, reconfigurable surfaces: frequency converters, wavefront modulators or sub-wavelength energy concentrators — and even a contactless seven-segment display drawn on water."],
+   more:{text:["During his PhD (2020–2023), Félix Sisombat combined detailed experimental setups with numerical modelling to study the transient and steady deformation of water–air interfaces under ultrasonic excitation."],
+     refs:["F. Sisombat, T. Devaux, S. Callé et al., Acoustic water display, Sci. Rep. 15, 34337 (2025)","F. Sisombat, T. Devaux, L. Haumesser, S. Callé, Contactless deformation of fluid interfaces by acoustic radiation pressure, Sci. Rep. 13, 14703 (2023)","F. Sisombat, T. Devaux, L. Haumesser, S. Callé, Water–air interface deformation by transient acoustic radiation pressure, J. Appl. Phys. 132, 174901 (2022) — journal cover"]},
+   keys:["Acoustic radiation pressure","Nonlinear acoustics","Water–air interface","Reconfigurable surfaces","Metasurfaces","Contactless manipulation"],
+   projects:"MOURAD (Université de Tours, 2025)",
+   partners:["University of Helsinki (Finland)","University of Tsukuba (Japan)","UPNA, Pamplona (Spain)","IEMN, Lille"]},
+  {id:"eat", title:"Extraordinary transmission & sub-wavelength imaging", every:6200, imgs:["assets/img/expo-rings.jpg|black|Miniature aluminium meta-atom probe (photo: Daniel Bourry)","assets/img/eat-artwork.jpg|black|Elastic EAT system for MHz imaging in solids (photo: Daniel Bourry)","assets/img/eat-schematic.jpg|contain|EAT system: piezoelectric transducer, grooves and sub-wavelength meta-pillar","assets/img/eat-nanowire.gif|contain|Acoustic energy focused through a sub-wavelength nanowire; grooves concentrate the output field","assets/img/radiation-scan.jpg|contain|Sub-wavelength microscope: images of a wood cross and a rubber triangle (λ/24 lateral resolution)"], alt:"Artistic photographs of acoustic meta-atom probes by Daniel Bourry",
+   text:["Sub-wavelength apertures and acoustic meta-atoms can transmit far more energy than geometry alone allows, concentrated in a spot much smaller than the wavelength. This extraordinary acoustic transmission opens the way to imaging beyond the diffraction limit.",
+         "We demonstrated it from audible sound in air (zero-mass meta-atoms) to GHz waves through a nanowire, and recently in solids at MHz frequencies: a miniature aluminium probe resolves details about 12 times smaller than the wavelength."],
+   more:{text:["Extraordinary acoustic transmission at GHz: a tungsten nanowire joining two tungsten blocks shows almost no EAT with Fabry–Pérot resonances alone, but concentric grooves on the input block raise the efficiency to 220; grooves on the output block concentrate the transmitted field along the axis.","Sub-wavelength acoustic microscope: with a zero-mass metamaterial, an EAT probe images topography or acoustic impedance in air at kHz frequencies, with a lateral resolution of λ/24 and a depth resolution of λ/300, isotropically and without contact.","This work started during my JSPS postdoctoral fellowship at Hokkaido University with Prof. Oliver B. Wright, and continues within the ANR project BEAT."],
+     refs:["J. Chen, …, O. B. Wright, T. Devaux, Subwavelength ultrasonic imaging by extraordinary transmission in solids, Phys. Rev. Applied (2026) — Editors' Suggestion","T. Devaux, E. Bok, J. J. Park, S. H. Lee, M. Tomoda, O. Matsuda, O. B. Wright, Subwavelength imaging with a zero-mass sonic meta-atom, Sci. Adv. 12, eadz9172 (2026)","T. Devaux et al., Giant extraordinary transmission of acoustic waves through a nanowire, Sci. Adv. 6, eaay8507 (2020)"]},
+   keys:["Extraordinary acoustic transmission","Metamaterials","Super-resolution","Near-field imaging","Fabry–Pérot resonances","kHz to GHz"],
+   projects:`<a href="https://anr.fr/Project-ANR-21-CE08-0002">ANR JCJC BEAT</a> — Broadband Extraordinary Acoustic Transmission for super-resolution imaging (2022–2025, coordinator)`,
+   partners:["Hokkaido University (Japan)","Yonsei University (South Korea)"]},
+  {id:"polymers", title:"Ultrasound & polymers", every:5300, imgs:["assets/img/polymers.jpg||Setup to monitor polymer viscosity at high and varying temperatures with ultrasound","assets/img/polymers-rheometer.jpg||Rheometer instrumented with ultrasonic transducers"], alt:"Ultrasonic and rheological measurement bench", pos:"50% 40%",
+   text:["Ultrasonic waves reveal how the microstructure of a material governs its acoustic properties. We look for qualitative and quantitative links between the two, to build ultrasonic tools that monitor polymer processing.",
+         "Applications include in situ monitoring of polymer viscosity at high and varying temperature, the design of hydrogen storage tanks, and functional polymers for innovative ultrasonic transducers for medical imaging."],
+   more:{text:["Understanding the relationship between the microscopic structure of polymers and their acoustic properties should lead to better control of polymer processes, to earlier detection of premature ageing, and to new acoustic features."],
+     refs:["N. Houhat, T. Devaux, S. Callé, L. Saengdee, S. Boucaud-Gauchet, F. Vander Meulen, Monitoring of polymer viscosity by simultaneous ultrasonic and rheological measurements at high and varying temperatures, AIP Advances 15, 035235 (2025)"]},
+   keys:["Ultrasonic characterization","Non-destructive testing","Viscosity & rheology","Microstructure","Hydrogen storage","Functional polymers"],
+   projects:`<a href="https://anr.fr/Project-ANR-21-CE05-0019">ANR ULHYS</a> (2021–2025, <a href="https://hal.science/search/index/?q=anrProjectReference_s:%22ANR-21-CE05-0019%22">papers on HAL</a>) · ANR ORPHEUS (2026–2029, task leader) · Région Centre-Val de Loire: POLYSONS (2019–2022), OPTYSONS (2024–2027), FLEXIMUT (2026–2029)`,
+   partners:["CEA Le Ripault","PIMM, Arts et Métiers","PCM2E, Université de Tours"]},
+  {id:"saw", title:"Flexible surface acoustic wave devices", imgs:["assets/img/saw-crop.jpg||Flexible SAW sensor on a polymer substrate"], alt:"Flexible surface acoustic wave sensor bent between two fingers",
+   text:["Surface acoustic wave (SAW) transducers are usually built on rigid crystals. We design and characterise new SAW architectures on flexible polymer substrates, for example to sense a radius of curvature.",
+         "PhD thesis of Ayoub Faihe: “Design and characterisation of a flexible ultrasonic surface acoustic wave device” — Best Poster Award at MADICA 2026."],
+   keys:["Transducers","Flexible devices","Ultrasound","Surface acoustic waves","Polymers","Deposition techniques","Finite element simulation"],
+   projects:"PhD funded by Région Centre-Val de Loire (2024–2027)",
+   partners:[]},
+  {id:"diode", title:"One-way propagation of acoustic waves", every:7000, imgs:["assets/img/diode.jpg|contain|Acoustic diode: transmission and conversion in one direction, reflection in the other","assets/img/diode-video.mp4||Frequency sweep (60–140 kHz): the water surface rises until it touches the solid"], alt:"Acoustic diode based on radiation pressure: forward and backward transmission", past:"PhD and early work, 2012–2019",
+   text:["Acoustic diodes and rectifiers let sound pass in one direction only. Using nonlinearity in phononic crystals and granular media, and later radiation pressure, we designed and tested new non-reciprocal architectures."],
+   more:{text:["An acoustic rectifier based on self-demodulation: a phononic crystal selects the frequency and an unconsolidated granular medium converts it, giving a transmission asymmetry up to 10⁶ over a 10 kHz band, with an audible effect.","An acoustic diode using radiation pressure: in a water–air–solid tri-layer, a wave coming from the solid is reflected, while a wave coming from the water deforms the interface until it touches the solid and is transmitted without distortion — an asymmetry above 10⁸, also used as an acoustic switch.","PhD thesis at Le Mans Université (LAUM), defended on 4 February 2016."],
+     refs:["T. Devaux, A. Cebrecos, O. Richoux, V. Pagneux, V. Tournat, Acoustic radiation pressure for nonreciprocal transmission and switch effects, Nat. Commun. 10, 3292 (2019)","T. Devaux, V. Tournat, O. Richoux, V. Pagneux, Asymmetric acoustic propagation of wave packets via the self-demodulation effect, Phys. Rev. Lett. 115, 234301 (2015) — Editors' Suggestion"]},
+   keys:["Non-reciprocity","Acoustic diode","Phononic crystals","Granular media","Self-demodulation"],
+   projects:"PhD at LAUM, Le Mans (2012–2016)",
+   partners:["LAUM, Le Mans Université"]}
+];
+document.getElementById("jump").innerHTML = TOPICS.map(t => `<a href="#${t.id}">${esc(t.title)}</a>`).join("");
+document.getElementById("topics").innerHTML = TOPICS.map(t => `<article class="topic" id="${t.id}">
+  <div class="figw"><figure class="fig" data-every="${t.every || 0}" style="background:${t.bg || "#fff"}">${(t.imgs || [t.img]).filter(Boolean).length ? (t.imgs || [t.img]).map((it, i) => { const [src, fit, cap] = it.split("|"); const bg = fit === "black" ? "#000" : fit ? "#fff" : "transparent";
+    const st = `object-position:${t.pos || "center"};object-fit:${fit ? "contain" : t.fit || "cover"};background:${bg}${fit === "contain" ? ";padding:8px" : ""}`;
+    return /\.mp4$/.test(src) ? `<video class="${i ? "" : "on"}" data-cap="${esc(cap || "")}" src="${src}" autoplay muted loop playsinline style="${st}"></video>` : `<img src="${src}" data-cap="${esc(cap || "")}" alt="${esc(cap || t.alt)}" loading="lazy" class="${i ? "" : "on"}" style="${st}">`; }).join("") : `<svg viewBox="0 0 100 100" aria-hidden="true">${ICON[t.id]}</svg>`}</figure><figcaption class="cap">${esc(((t.imgs || [t.img])[0] || "").split("|")[2] || "")}</figcaption></div>
+  <div>${t.past ? `<span class="past">${esc(t.past)}</span>` : ""}<h2>${esc(t.title)}</h2>
+  ${t.text.map(p => `<p>${esc(p)}</p>`).join("")}
+  <div class="meta">
+    <div><b>Keywords</b><span class="tagrow" style="margin:0">${t.keys.map(k => `<span>${esc(k)}</span>`).join("")}</span></div>
+    <div><b>Projects</b><span>${t.projects}</span></div>
+    ${t.partners.length ? `<div><b>Partners</b><span class="chips">${t.partners.map(p => `<span>${esc(p)}</span>`).join("")}</span></div>` : ""}
+    ${["radiation","eat","polymers","saw","diode"].includes(t.id) ? `<div><b>Papers</b><span><a class="plink" style="--c:${PCOL[t.id]}" href="publications.html?topic=${t.id}"><i></i>Related publications →</a></span></div>` : ""}
+  </div>
+  ${t.more ? `<details class="more-d"><summary>More details</summary>${t.more.text.map(p => `<p>${esc(p)}</p>`).join("")}<p class="kr">Key articles</p><ul>${t.more.refs.map(r => `<li>${esc(r)}</li>`).join("")}</ul></details>` : ""}
+</div></article>`).join("");
+/* Diaporama : plusieurs images par thème ("imgs"), chaque thème a son propre rythme ("every", en ms) */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".fig").forEach(f => {
+  const im = f.querySelectorAll("img, video"); if (im.length < 2) return;
+  const cap = f.parentNode.querySelector(".cap"); let i = 0;
+  setInterval(() => { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); cap.textContent = im[i].dataset.cap || ""; }, +f.dataset.every || 5000);
+});
+}
+</script>
+</body>
+</html>

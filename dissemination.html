@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dissemination — Thibaut Devaux</title>
+<meta name="claude:search" content="Science outreach page of an acoustics researcher's website. It opens with a sliding photo carousel, then filter buttons and cards for a travelling art–science exhibition, science festival workshops, public talks in bars, an outreach association and a popular science article, followed by media links, an invitation for teachers and an archive of older actions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="description" content="Science outreach by Thibaut Devaux: art–science exhibition, Fête de la Science, public talks, workshops and school talks around Blois.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<section class="ptitle"><div class="wrap">
+  <h1>Dissemination</h1>
+  <p>Sharing acoustics with everyone — exhibitions, festivals, public talks and workshops, mostly in French and around Blois.</p>
+</div></section>
+
+<style>
+.car{position:relative;border-radius:24px;overflow:hidden;background:#0d1626}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;aspect-ratio:16/8;margin:0}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.contain img{object-fit:contain;background:#000}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 16px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--blue);font:700 20px Inter,sans-serif;cursor:pointer}
+.cbtn.p{left:12px}.cbtn.n{right:12px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button[aria-current=true]{background:var(--orange)}
+@media(max-width:640px){.slide{aspect-ratio:4/3}}
+</style>
+<section style="padding-top:8px"><div class="wrap">
+  <div class="car"><div class="slides" id="slides" tabindex="0" aria-label="Photo carousel"></div>
+    <button class="cbtn p" id="prev" aria-label="Previous photo">‹</button><button class="cbtn n" id="next" aria-label="Next photo">›</button></div>
+  <div class="dots" id="dots"></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 14.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.ev:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(37,99,176,.14)}
+.ev .im{aspect-ratio:16/10;background:var(--tint);display:grid;place-items:center}
+.eds{list-style:none;margin:10px 0 4px;padding:0;border-top:1px solid var(--line)}.eds li{display:grid;gap:2px;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);font-size:14px;position:relative}.eds li::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--orange)}.eds .d{font:700 12px Inter,sans-serif;color:var(--orange);text-transform:uppercase;letter-spacing:.04em}.eds b{color:var(--blue);padding-left:2px}.eds li span:last-child{padding-left:2px}.eds li span:last-child{color:var(--gray)}
+.ev .im{position:relative}.ev .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.ev .im img.on{opacity:1}
+.ev .im svg{width:40%;height:50%}
+.ev .b{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.ev .k{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700}
+.ev .k span:first-child{color:var(--orange)}.ev .k span:last-child{color:var(--gray)}
+.ev h3{font-size:21px}
+.ev p{margin:0;color:var(--gray);font-size:15px}
+.ev .cta{margin-top:6px;font-weight:600;font-size:14.5px}
+</style>
+<section style="padding-top:28px"><div class="wrap">
+  <h2>Actions</h2>
+  <div class="filters" id="filters"></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{border-radius:20px;padding:24px}
+.box h3{margin-bottom:10px}
+.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
+details{border:1px solid var(--line);border-radius:18px;padding:18px 22px;background:#fff}
+summary{cursor:pointer;font:700 20px "Source Serif 4",serif;color:var(--blue)}
+details ul{color:var(--gray);font-size:15px;columns:2;column-gap:32px;margin:14px 0 0;padding-left:18px}
+details li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:760px){.duo{grid-template-columns:1fr}details ul{columns:1}}
+</style>
+<section class="tint"><div class="wrap">
+  <div class="duo">
+    <div class="box" style="background:#fff"><h3>In the media</h3><ul>
+      <li><a href="https://theconversation.com/faire-decoller-une-goutte-ou-comment-utiliser-des-ultrasons-pour-sculpter-de-leau-204225">Faire décoller une goutte, ou comment utiliser des ultrasons pour sculpter de l'eau</a> — The Conversation (2023)</li>
+      <li><a href="https://www.science-et-vie.com/technos-et-futur/cette-goutte-ne-tombe-pas-elle-decolle-grace-a-des-ultrasons-104929.html">Cette goutte ne tombe pas, elle décolle grâce à des ultrasons</a> — Science &amp; Vie</li>
+    </ul></div>
+    <div class="box" style="background:var(--warm)"><h3 style="color:var(--orange)">For teachers &amp; organisers</h3>
+      <p style="margin:0 0 10px">Would you like a class intervention, a lab visit, an acoustics workshop or to host the travelling exhibition “Faire apparaître l'invisible”?</p>
+      <a class="btn main" target="_blank" rel="noopener" href="mailto:devaux@univ-tours.fr">Get in touch</a></div>
+  </div>
+  <div style="margin-top:24px"><details><summary>Archive 2013–2016 (Le Mans)</summary><ul>
+    <li>Founder and president of RAmDAM, the Le Mans acousticians' alumni network (2013–2015)</li>
+    <li>Member of Les Petits Débrouillards since 2012: workshops on sound for children</li>
+    <li>“Ma thèse en 180 secondes” 2013 — 3rd regional prize</li>
+    <li>Pint of Acoustics, Le Mans: a public evening on acoustics and Tintin</li>
+    <li>LAUM showroom, photo exhibition on acoustic research and lab tour kits</li>
+    <li>Popular science articles in the RAmDAM newsletter (2014–2016)</li>
+  </ul></details></div>
+</div></section>
+
+<script src="assets/site.js"></script>
+<script>
+{
+/* CARROUSEL : photos dans assets/img */
+const PHOTOS = [
+  ["assets/img/expo-rings.jpg", "“Faire apparaître l'invisible” — photograph by Daniel Bourry, inspired by the ANR BEAT project", true],
+  ["assets/img/expo-visit.jpg", "Opening of the exhibition at IUT de Blois, 9 December 2026", false],
+  ["assets/img/fete-science.jpg", "Acoustics workshop at the Village des sciences, Blois — © Centre•Sciences", false],
+  ["assets/img/expo-sparkle.jpg", "“Faire apparaître l'invisible” — photograph by Daniel Bourry", true],
+  ["assets/img/fds-demo.jpg", "Radiation pressure demonstration at the Fête de la Science, Blois", false],
+  ["assets/img/seb-wright-talk.jpg", "Sciences en balade: public talk by Oliver B. Wright, Blois town hall, January 2025", false],
+  ["assets/img/seb-bar.jpg", "Sciences en bar: research around a drink, bar Le Saint-Lubin, Blois", false]
+];
+const slides = document.getElementById("slides"), dots = document.getElementById("dots");
+slides.innerHTML = PHOTOS.map(([s, c, k]) => `<figure class="slide${k ? " contain" : ""}"><img src="${s}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+dots.innerHTML = PHOTOS.map((_, i) => `<button aria-label="Photo ${i + 1}" aria-current="${i === 0}"></button>`).join("");
+let cur = 0, timer;
+const go = i => { cur = (i + PHOTOS.length) % PHOTOS.length; slides.scrollTo({left: slides.clientWidth * cur, behavior: "smooth"}); };
+slides.addEventListener("scroll", () => { cur = Math.round(slides.scrollLeft / slides.clientWidth); [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === cur)); }, {passive: true});
+document.getElementById("prev").onclick = () => { go(cur - 1); stop(); };
+document.getElementById("next").onclick = () => { go(cur + 1); stop(); };
+[...dots.children].forEach((d, i) => d.onclick = () => { go(i); stop(); });
+slides.addEventListener("keydown", e => { if (e.key === "ArrowRight") { go(cur + 1); stop(); } if (e.key === "ArrowLeft") { go(cur - 1); stop(); } });
+const stop = () => clearInterval(timer);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => go(cur + 1), 5000);
+slides.addEventListener("pointerenter", stop);
+
+/* ACTIONS : une entrée par action, "type" sert aux filtres */
+const ICON = `<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M10 60 Q25 30 40 60 T70 60 T100 60" fill="none" stroke="#2563b0" stroke-width="5"/><circle cx="50" cy="22" r="9" fill="#f07c24"/></svg>`;
+const EVENTS = [
+  {type:"Exhibition", when:"Since December 2026 · travelling", title:"Faire apparaître l'invisible", imgs:["assets/img/expo-visit.jpg","assets/img/expo-rings.jpg|black","assets/img/expo-sparkle.jpg|black"],
+   text:"An art–science exhibition with photographer Daniel Bourry and the SAPS team of Université de Tours: each photograph reveals an acoustic phenomenon studied in the ANR BEAT project. Opened at IUT de Blois on 9 December 2026.", cta:"Want to host it? Contact me."},
+  {type:"Festival", when:"Every year since 2024 · Blois", title:"Fête de la Science", imgs:["assets/img/fds-demo.jpg","assets/img/fete-science.jpg","assets/img/fds-stand.jpg"],
+   text:"Workshops and an escape game with the GREMAN team at the Village des sciences — about 600 visitors in October 2026."},
+  {type:"Public talk", when:"Annual since 2024 · Blois", title:"Sciences en balade", imgs:["assets/img/seb-laffez.jpg","assets/img/seb-laffez-poster.jpg|contain","assets/img/seb-wright-talk.jpg","assets/img/seb-wright-poster.jpg|contain","assets/img/seb-bar.jpg","assets/img/seb-bar-poster.jpg|contain"],
+   text:"A public talk series I initiated to present research in unexpected places, co-organised with Université de Tours, INSA CVL and Les Petits Débrouillards.",
+   /* Une ligne par édition : [date, titre, intervenant·e, lieu] */
+   editions:[
+     ["29 September 2026", "De l'infiniment petit à l'extrêmement utile… ou l'inverse", "Isabelle Monot-Laffez, GREMAN Laboratory (IUT de Blois)", "Bar Le Saint-Lubin, Blois"],
+     ["24 January 2025", "Le monde magique des ondes sur les cristaux", "Oliver B. Wright, Hokkaido University (Japan)", "Salle des mariages, Mairie de Blois"],
+     ["18 April 2024", "Sciences en bar — Voyage sur le spectre de l'acoustique", "Guy Feuillard, Professor at INSA Centre Val de Loire", "Bar Le Saint-Lubin, Blois"]
+   ]},
+  {type:"Workshop", when:"Spring 2026 · Open markets (Blois & Tours)", title:"Travelling acoustics workshop", url:"https://teepee-saps.fr/", link:"TEEPEE project website →", imgs:["assets/img/ws-stand.jpg","assets/img/ws-chladni.jpg","assets/img/ws-market.jpg","assets/img/ws-box.jpg"],
+   text:"Hands-on acoustics experiments taken to the markets of Blois' priority neighbourhoods with Les Petits Débrouillards — Chladni figures, sound and music — funded by the Université de Tours (TEEPEE call)."},
+  {type:"School talk", when:"16 December 2020 · Blois", title:"T'entends ou quoi ?", imgs:["assets/img/tentends.svg"],
+   text:"A talk on acoustics for high-school students, as part of the Fenêtre sur Sciences programme, at Lycée Dessaignes in Blois."},
+  {type:"Association", when:"Since 2023", title:"Les Petits Débrouillards Centre-Val de Loire", imgs:["assets/img/pd-logo.jpg"],
+   text:"Board member of this popular-education association that brings science and critical thinking to young people."},
+  {type:"Media", when:"2023", title:"The Conversation", img:"assets/img/radiation-drop.jpg", url:"https://theconversation.com/faire-decoller-une-goutte-ou-comment-utiliser-des-ultrasons-pour-sculpter-de-leau-204225",
+   text:"“Faire décoller une goutte, ou comment utiliser des ultrasons pour sculpter de l'eau” — a popular science article (in French)."}
+];
+/* Plusieurs photos par action ("imgs") : elles alternent, chaque carte à son rythme */
+const rotate = () => document.querySelectorAll(".ev .im").forEach((b, n) => {
+  const im = b.querySelectorAll("img"); if (im.length < 2 || b.dataset.r) return; b.dataset.r = 1; let i = 0;
+  setInterval(() => { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); }, 4200 + n * 900);
+});
+const types = ["All", ...new Set(EVENTS.map(e => e.type))];
+let f = "All";
+const draw = () => { document.getElementById("cards").innerHTML = EVENTS.filter(e => f === "All" || e.type === f).map(e => `<article class="ev">
+  <div class="im">${(e.imgs || (e.img ? [e.img] : [])).length ? (e.imgs || [e.img]).map((it, i) => { const [src, fit] = it.split("|"); return `<img src="${src}" alt="" loading="lazy" class="${i ? "" : "on"}"${fit === "black" ? ` style="object-fit:contain;background:#000"` : fit ? ` style="object-fit:contain;background:#fff;padding:10px"` : ""}>`; }).join("") : ICON}</div>
+  <div class="b"><div class="k"><span>${esc(e.type)}</span><span>· ${esc(e.when)}</span></div><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p>
+  ${e.editions ? `<ul class="eds">${e.editions.map(([d, t, w, l]) => `<li><span class="d">${esc(d)}</span><b>${esc(t)}</b><span>${esc(w)} · ${esc(l)}</span></li>`).join("")}</ul>` : ""}
+  ${e.cta ? `<a class="cta" target="_blank" rel="noopener" href="mailto:devaux@univ-tours.fr">${esc(e.cta)}</a>` : ""}${e.url ? `<a class="cta" href="${e.url}">${esc(e.link || "Read the article →")}</a>` : ""}</div></article>`).join(""); rotate(); };
+const fl = document.getElementById("filters");
+fl.innerHTML = types.map(t => `<button aria-pressed="${t === f}">${esc(t)}</button>`).join("");
+[...fl.children].forEach(b => b.onclick = () => { f = b.textContent; [...fl.children].forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+draw();
+}
+</script>
+</body>
+</html>
