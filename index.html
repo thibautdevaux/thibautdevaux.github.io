@@ -85,24 +85,18 @@
 
 <style>
 .liband{padding:0 0 60px}
-.lic{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;border-radius:22px;border:1px solid var(--line);background:#fff;padding:24px 28px}
+.lic{display:block;border-radius:22px;border:1px solid var(--line);background:#fff;padding:24px 28px}
 .lic h2{font-size:24px;margin:0 0 6px;color:#0a66c2}
 .lic p{margin:0 0 14px;color:var(--gray);font-size:15px}
 .libtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#0a66c2;color:#fff;text-decoration:none;font-weight:600}
 .libtn:hover{background:#004182;color:#fff}
 .lbl{font-size:13px;color:var(--gray);margin:0;padding:14px;border:1px dashed var(--line);border-radius:14px}
 @media(max-width:820px){.lic{grid-template-columns:1fr}}
-#feed{border-radius:14px;overflow:hidden}
-#feed .jcr-post-image{max-height:200px!important;overflow:hidden}
-#feed .jcr-post-image img.jcr-post-media{height:200px!important;width:100%!important;object-fit:cover}
-#feed .jcr-post-content{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex-grow:0!important}
-.lic>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
-.lic>div:first-child h2{margin:0}.lic>div:first-child p{margin:0;flex:1 1 300px}
+.lirow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}.lirow h2,.lirow p{margin:0}.lirow p{flex:1 1 320px}
 </style>
 <section class="liband"><div class="wrap"><div class="lic">
-  <div><h2>On LinkedIn</h2><p>New papers, PhD defences, job offers and outreach events are posted there first.</p>
+  <div class="lirow"><h2>On LinkedIn</h2><p>New papers, PhD defences, job offers and outreach events are posted there first.</p>
     <a class="libtn" href="https://www.linkedin.com/in/thibaut-devaux-b321655b/">in&nbsp;&nbsp;Follow</a></div>
-  <div id="feed"><script type="text/javascript" src="https://www.juicer.io/embed/my-feed-3a493a96-080e-41bc-8b08-5e757083a44b/embed-code.js" async defer></script></div>
 </div></div></section>
 
 <style>
@@ -160,7 +154,6 @@ track.addEventListener("focusin", stop);
 track.addEventListener("focusout", start);
 start();
 
-/* LINKEDIN : flux Juicer intégré directement dans #feed (index.html) */
 }
 </script>
 </body>
