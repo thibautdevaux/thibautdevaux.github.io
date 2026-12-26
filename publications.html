@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://thibautdevaux.github.io/publications.html">
 <title>Publications — Thibaut Devaux</title>
-<meta name="claude:search" content="Publications page of an acoustics researcher's website: the five latest entries loaded automatically from the HAL open archive, then the full numbered list by category (articles, patents, proceedings, conferences, talks), with highlighted cards for selected papers and Editors' Suggestion or cover badges.">
+<meta name="claude:search" content="Publications page of an acoustics researcher's website: the three latest entries loaded automatically from the HAL open archive, then the full numbered list by category (articles, patents, proceedings, conferences, talks), with highlighted cards for selected papers and Editors' Suggestion or cover badges.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
 <meta name="description" content="Publications of Thibaut Devaux: journal articles, patents, proceedings, conferences and invited seminars, with DOI and HAL links.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -53,15 +53,19 @@
 .hl .fig{border-radius:12px;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;background:#fff;color:var(--blue);font:700 13px Inter,sans-serif;text-align:center;padding:8px}
 .hl .fig img{width:100%;height:100%;object-fit:contain;border-radius:8px}
 .star{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--orange);color:#fff;margin-bottom:6px}
+.halbox{background:var(--blue);color:#fff;border-radius:22px;padding:22px 26px}
+.halbox h2{color:#fff;margin-top:0}
+.halbox .latest li{border:0}
+.halbox .more{color:#fff;font-weight:700}
 .msg{padding:12px 16px;border-radius:12px;background:var(--warm);font-size:14px;margin-top:10px}
 @media(max-width:640px){.hl{grid-template-columns:1fr}.hl .fig{max-width:260px}.ref{grid-template-columns:44px minmax(0,1fr)}.latest li{grid-template-columns:1fr;gap:4px}}
 </style>
-<section id="latest" style="padding-top:24px"><div class="wrap">
+<section id="latest" style="padding-top:24px"><div class="wrap"><div class="halbox">
   <h2 style="font-size:clamp(24px,3vw,30px)">Latest from HAL</h2>
   <ul class="latest" id="hal"><li class="note">Loading from HAL…</li></ul>
   <div id="halmsg"></div>
   <a class="more" href="https://cv.hal.science/thibaut-devaux">My HAL CV →</a>
-</div></section>
+</div></div></section>
 
 <section style="padding-top:0"><div class="wrap" id="cats"></div></section>
 
@@ -72,7 +76,7 @@
 const ID_HAL = "thibaut-devaux";
 const url = "https://api.archives-ouvertes.fr/search/?q=authIdHal_s:" + ID_HAL +
   "&fl=title_s,authFullName_s,journalTitle_s,conferenceTitle_s,producedDateY_i,doiId_s,halId_s" +
-  "&sort=producedDate_tdate desc&rows=5&wt=json";
+  "&sort=producedDate_tdate desc&rows=3&wt=json";
 const bold = a => /devaux/i.test(a) ? `<b>${esc(a)}</b>` : esc(a);
 fetch(url).then(r => r.json()).then(j => {
   document.getElementById("hal").innerHTML = j.response.docs.map(d => `<li><div class="yr">${esc(d.producedDateY_i)}</div><div>
