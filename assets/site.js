@@ -42,4 +42,12 @@ window.fmtDate = d => {
   const [y, m, day] = String(d).split("-").map(Number);
   return new Date(y, (m || 1) - 1, day || 1).toLocaleDateString("en-GB", day ? {day:"numeric", month:"short", year:"numeric"} : {month:"short", year:"numeric"});
 };
+
+/* Liens externes (HAL, ORCID, DOI…) : toujours dans un nouvel onglet, y compris les liens ajoutés après coup */
+const isExt = a => /^https?:/i.test(a.getAttribute("href") || "") && a.hostname !== location.hostname;
+const markExt = root => root.querySelectorAll("a[href]").forEach(a => { if (isExt(a)) { a.target = "_blank"; a.rel = "noopener"; } });
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]"); if (a && isExt(a)) { a.target = "_blank"; a.rel = "noopener"; } }, true);
+document.addEventListener("DOMContentLoaded", () => markExt(document));
+markExt(document);
+new MutationObserver(() => markExt(document)).observe(document.body, {childList: true, subtree: true});
 }
