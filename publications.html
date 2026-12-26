@@ -22,6 +22,11 @@
 
 <style>
 .tfilter{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.fpill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 16px;border-radius:999px;background:#fff;border:2px solid var(--c,var(--blue));box-shadow:0 6px 24px rgba(28,36,48,.18);font:600 14px Inter,sans-serif;max-width:calc(100% - 24px)}
+.fpill[hidden]{display:none}
+.fpill i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--blue));flex:none}
+.fpill button{font:700 13px Inter,sans-serif;border:0;border-radius:999px;padding:6px 12px;background:var(--c,var(--blue));color:#fff;cursor:pointer;white-space:nowrap}
+@media print{.fpill{display:none!important}}
 .tfilter .lb{font-size:13px;color:var(--gray);font-weight:600;margin-right:4px}
 .tfilter button{display:inline-flex;align-items:center;gap:7px;font:600 13.5px Inter,sans-serif;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .tfilter button i{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -31,6 +36,7 @@
 .tg{display:inline-flex;gap:5px;margin-right:6px;vertical-align:middle}
 .tg i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .ref,.hl{padding-left:4px}
+.hs{color:var(--orange)}
 .cat.empty,.ref[hidden],.hl[hidden]{display:none!important}
 </style>
 <style>
@@ -69,6 +75,7 @@
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap" id="cats"></div></section>
+<div class="fpill" id="fpill" hidden role="status"></div>
 
 <script src="assets/site.js"></script>
 <script>
@@ -102,24 +109,32 @@ const line = p => p.title
 /* Code couleur par thème : "topics" dans data/publications.json (radiation, eat, polymers, saw, diode) */
 const TOPICS = {radiation:["Radiation pressure","#2563b0"], eat:["Sub-wavelength imaging","#f07c24"], polymers:["Ultrasound & polymers","#16a34a"], saw:["Flexible SAW","#7c3aed"], diode:["Acoustic diode","#6b7280"]};
 const tg = p => (p.topics || []).length ? `<span class="tg" title="${esc(p.topics.map(t => TOPICS[t][0]).join(", "))}">${p.topics.map(t => `<i style="background:${TOPICS[t][1]}"></i>`).join("")}</span>` : "";
-const st = p => (p.topics || []).length ? ` data-t="${esc(p.topics.join(" "))}" style="--c:${TOPICS[p.topics[0]][1]}"` : "";
-const ref = p => p.highlight
-  ? `<div class="hl"${st(p)}><span class="n" style="font-weight:700;color:var(--orange)">${esc(p.ref)}</span>
+const st = p => { const t = (p.topics || []).concat(p.highlight ? ["hl"] : []); return t.length ? ` data-t="${esc(t.join(" "))}"${(p.topics || []).length ? ` style="--c:${TOPICS[p.topics[0]][1]}"` : ""}` : ""; };
+const hlcard = p => `<div class="hl"${st(p)}><span class="n" style="font-weight:700;color:var(--orange)">${esc(p.ref)}</span>
       <div class="fig"${p.imgbg ? ` style="background:${esc(p.imgbg)};padding:0"` : ""}>${p.img ? `<img src="${esc(p.img)}" alt="">` : esc(p.venue.split(/\s\d/)[0])}</div>
-      <div><span class="star">★ Highlight</span><div>${tg(p)}${inv(p)}${line(p)}</div>${links(p)}</div></div>`
-  : `<div class="ref"${st(p)}><span class="n">${esc(p.ref)}</span><div>${tg(p)}${inv(p)}${line(p)}${(p.badge || p.doi || p.url || p.hal) ? links(p) : ""}</div></div>`;
+      <div><span class="star">★ Highlight</span><div>${tg(p)}${inv(p)}${line(p)}</div>${links(p)}</div></div>`;
+const plain = p => `<div class="ref"${st(p)}><span class="n">${esc(p.ref)}${p.highlight ? ` <span class="hs" title="Highlight">★</span>` : ""}</span><div>${tg(p)}${inv(p)}${line(p)}${(p.badge || p.doi || p.url || p.hal) ? links(p) : ""}</div></div>`;
 fetch("data/publications.json").then(r => r.json()).then(cats => {
   const SHORT = {articles:"Articles", patents:"Patents", proceedings:"Proceedings", intconf:"International conferences", natconf:"National conferences", talks:"Invited seminars", outreach:"Popular science"};
   document.getElementById("jump").insertAdjacentHTML("beforeend", cats.map(c => `<a href="#${c.id}">${esc(SHORT[c.id] || c.title)}</a>`).join(""));
-  document.getElementById("cats").innerHTML = cats.map(c => `<div class="cat" id="${c.id}"><h2>${esc(c.title)}</h2>${c.items.map((p, i) => (p.group && p.group !== (c.items[i - 1] || {}).group ? `<h3 class="grp">${esc(p.group)}</h3>` : "") + ref(p)).join("")}</div>`).join("");
+  document.getElementById("cats").innerHTML = cats.map(c => `<div class="cat" id="${c.id}"><h2>${esc(c.title)}</h2>${c.items.map((p, i) => (p.group && p.group !== (c.items[i - 1] || {}).group ? `<h3 class="grp">${esc(p.group)}</h3>` : "") + (p.highlight ? hlcard(p) : plain(p))).join("")}</div>`).join("");
   const bar = document.getElementById("tfilter");
-  bar.innerHTML = `<span class="lb">Filter by topic:</span>` + Object.entries(TOPICS).filter(([k]) => cats.some(c => c.items.some(p => (p.topics || []).includes(k))))
+  bar.innerHTML = `<span class="lb">Filter:</span><button data-k="hl" style="--c:#f07c24">★ Highlights</button>` + Object.entries(TOPICS).filter(([k]) => cats.some(c => c.items.some(p => (p.topics || []).includes(k))))
     .map(([k, [n, c]]) => `<button data-k="${k}" style="--c:${c}"><i style="background:${c}"></i>${esc(n)}</button>`).join("");
   const apply = k => {
     bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
     document.querySelectorAll("#cats .ref, #cats .hl").forEach(e => e.hidden = !!k && !(e.dataset.t || "").split(" ").includes(k));
     document.querySelectorAll("#cats .cat").forEach(c => c.classList.toggle("empty", !c.querySelector(".ref:not([hidden]), .hl:not([hidden])")));
     document.querySelectorAll("#cats .grp").forEach(g => { let n = g.nextElementSibling, any = false; while (n && !n.matches(".grp")) { if (!n.hidden) any = true; n = n.nextElementSibling; } g.hidden = !any; });
+    const pill = document.getElementById("fpill");
+    if (k) {
+      const n = document.querySelectorAll("#cats .ref:not([hidden]), #cats .hl:not([hidden])").length;
+      const lab = k === "hl" ? ["Highlights", "#f07c24"] : TOPICS[k];
+      pill.style.setProperty("--c", lab[1]);
+      pill.innerHTML = `<i></i><span>Filtered: ${esc(lab[0])} · ${n} publication${n > 1 ? "s" : ""}</span><button type="button" id="fclear">Show all ×</button>`;
+      pill.hidden = false;
+      document.getElementById("fclear").onclick = () => { cur = ""; apply(""); history.replaceState(null, "", location.pathname); };
+    } else pill.hidden = true;
   };
   let cur = new URLSearchParams(location.search).get("topic") || "";
   bar.onclick = e => { const b = e.target.closest("button"); if (!b) return; cur = cur === b.dataset.k ? "" : b.dataset.k; apply(cur); };
