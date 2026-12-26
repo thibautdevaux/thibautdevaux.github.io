@@ -12,7 +12,7 @@ const PROFILES = [
   ["ORCID", "https://orcid.org/0000-0002-1524-0643"],
   ["Google Scholar", "https://scholar.google.com/citations?user=_NJN2JgAAAAJ"],
   ["ResearchGate", "https://www.researchgate.net/profile/Thibaut_Devaux"],
-  ["LinkedIn", "https://www.linkedin.com/in/thibaut-devaux-b321655b/"]
+  ["LinkedIn", "https://www.linkedin.com/in/thibaut-devaux/"]
 ];
 const here = location.pathname.split("/").pop() || "index.html";
 
@@ -31,7 +31,7 @@ document.body.insertAdjacentHTML("beforeend", `<footer id="contact"><div class="
     <p><a target="_blank" rel="noopener" href="mailto:devaux@univ-tours.fr" style="font-weight:600;font-size:17px">devaux@univ-tours.fr</a></p>
     <p>GREMAN Laboratory, UMR CNRS 7347 — INSA Centre Val de Loire</p>
     <p>3 rue de la Chocolaterie, CS 23410, 41034 Blois cedex, France</p>
-    <p style="margin-top:10px">Internships, PhD &amp; postdoc: contact me directly or follow me on <a href="https://www.linkedin.com/in/thibaut-devaux-b321655b/">LinkedIn</a>.</p></div>
+    <p style="margin-top:10px">Internships, PhD &amp; postdoc: contact me directly or follow me on <a href="https://www.linkedin.com/in/thibaut-devaux/">LinkedIn</a>.</p></div>
   <div><h3>Profiles</h3><p class="inline">${PROFILES.map(([t, u]) => `<a href="${u}">${t}</a>`).join(" · ")}</p></div>
   <div><h3>Links</h3><p class="inline"><a href="https://greman.univ-tours.fr/">GREMAN</a> · <a href="https://iut-blois.univ-tours.fr/">IUT de Blois</a> · <a href="https://www.univ-tours.fr/">Université de Tours</a></p></div>
   <p class="fine">© ${new Date().getFullYear()} Thibaut Devaux · Designed and built with the help of Claude (Anthropic) · Hosted on GitHub Pages, no ads</p>
