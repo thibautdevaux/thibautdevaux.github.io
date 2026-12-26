@@ -82,6 +82,7 @@ const TYPES = {ART:"Journal article", COMM:"Conference", POSTER:"Poster", PATENT
 const bold = a => /devaux/i.test(a) ? `<b>${esc(a)}</b>` : esc(a);
 fetch(url).then(r => r.json()).then(j => {
   document.getElementById("hal").innerHTML = j.response.docs.map(d => `<li><div class="yr">${esc(d.producedDateY_i)}</div><div>
+    <div class="ty">${esc(TYPES[d.docType_s] || "Publication")}</div>
     <div class="t">${esc((d.title_s || [""])[0])}</div>
     <div class="a">${(d.authFullName_s || []).map(bold).join(", ")}</div>
     <div class="v">${esc(d.journalTitle_s || d.conferenceTitle_s || "")}</div>
