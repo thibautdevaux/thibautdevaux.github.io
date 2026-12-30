@@ -116,7 +116,8 @@ const TOPICS = [
    projects:"PhD at LAUM, Le Mans (2012–2016)",
    partners:["LAUM, Le Mans Université"]}
 ];
-document.getElementById("jump").innerHTML = TOPICS.map(t => `<a href="#${t.id}">${esc(t.title)}</a>`).join("");
+const SHORT = {radiation: "Radiation pressure", eat: "Sub-wavelength imaging", polymers: "Polymers", saw: "Flexible SAW", diode: "Acoustic diode"};
+document.getElementById("jump").innerHTML = TOPICS.map(t => `<a href="#${t.id}" title="${esc(t.title)}">${esc(SHORT[t.id] || t.title)}</a>`).join("");
 document.getElementById("topics").innerHTML = TOPICS.map(t => `<article class="topic" id="${t.id}">
   <div class="figw"><figure class="fig" data-every="${t.every || 0}" style="background:${t.bg || "#fff"}">${(t.imgs || [t.img]).filter(Boolean).length ? (t.imgs || [t.img]).map((it, i) => { const [src, fit, cap] = it.split("|"); const bg = fit === "black" ? "#000" : fit ? "#fff" : "transparent";
     const st = `object-position:${t.pos || "center"};object-fit:${fit ? "contain" : t.fit || "cover"};background:${bg}${fit === "contain" ? ";padding:8px" : ""}`;
