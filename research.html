@@ -16,8 +16,8 @@
 <section class="ptitle"><div class="wrap">
   <h1>Research topics</h1>
   <p>My work explores how acoustic waves interact with complex media, and how to turn these interactions into tools: contactless shaping of liquids, sub-wavelength imaging, ultrasonic monitoring of polymers and flexible sensors. My approach is mainly experimental, combined with finite-element simulations and supported by theoretical models.</p>
-  <div class="jump" id="jump"></div>
 </div></section>
+<div class="tbar" id="tbar"><div class="wrap"><div class="jump" id="jump"></div></div></div>
 
 <style>
 .topic{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start;padding:48px 0;border-bottom:1px solid var(--line)}
@@ -42,6 +42,12 @@
 .more-d{margin:4px 0 16px;border-top:0;padding-top:0}
 .tagrow.kw{margin:6px 0 14px}
 .mfig{margin:14px 0 16px}.mfig img{display:block;max-width:100%;max-height:260px;margin:0 auto;border-radius:12px;background:#fff}.mfig figcaption{font-size:13px;color:var(--gray);text-align:center;margin-top:6px}
+.tbar{position:sticky;top:var(--hh,66px);z-index:9;background:#fff;box-shadow:0 6px 14px -12px rgba(28,36,48,.35);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tbar .jump{margin:0;padding:7px 0;scrollbar-width:none}.tbar .jump::-webkit-scrollbar{display:none}
+.tbar .jump a{font-size:13px;padding:5px 11px}
+.tbar .jump a.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.topic{scroll-margin-top:calc(var(--hh,66px) + 64px)}
+@media print{.tbar{display:none}}
 </style>
 <section style="padding-top:0"><div class="wrap" id="topics"></div></section>
 
@@ -62,7 +68,8 @@ const TOPICS = [
    more:{text:["During his PhD (2020–2023), Félix Sisombat combined detailed experimental setups with numerical modelling to study the transient and steady deformation of water–air interfaces under ultrasound. This work led to the acoustic water display: an array of transducers shapes patterns on a water surface, up to a contactless seven-segment display (with the University of Helsinki).",
          "img:assets/img/arp-scirep2023-fig2.jpg|Water–air interface deformation by a transient ultrasonic burst: photographs (top), confocal measurements (middle) and finite-element simulations (bottom) — Sisombat et al., Sci. Rep. 13, 14703 (2023), CC BY 4.0",
          "img:assets/img/arp-waterdisplay-digits.jpg|Acoustic water display: measured water elevation (colour) and light focused through the deformed surface for the digits “0”, “1”, “5” and “6” — Sisombat et al., Sci. Rep. 15, 34337 (2025), CC BY 4.0",
-         "The same surface deformations can push and trap objects at a liquid–gas interface, opening the way to non-contact particle manipulation (IEEE IUS 2025, with the University of Helsinki). This line continues with Milan Rintala's joint PhD (Tours–Helsinki, since 2026) on grabbing and collecting fluids and solids at the water interface."],
+         "The same surface deformations can push and trap objects at a liquid–gas interface, opening the way to non-contact particle manipulation (IEEE IUS 2025, with the University of Helsinki). This line continues with Milan Rintala's joint PhD (Tours–Helsinki, since 2026) on grabbing and collecting fluids and solids at the water interface.",
+         "img:assets/img/arp-ius2025-trapping.jpg|Particles trapped on top of an ultrasound-induced protrusion, then ejected in a droplet: polyethylene (A–C) and hollow glass microspheres (D–F) — Grahn et al., IEEE IUS 2025"],
      refs:["F. Sisombat, T. Devaux, S. Callé et al., Acoustic water display, Sci. Rep. 15, 34337 (2025)","D. Grahn, D. Nikolaev, J. Mäkinen, …, T. Devaux, … A. Salmi, Ultrasound-induced surface deformation for non-contact particle manipulation at liquid-gas interfaces, IEEE IUS (2025)","F. Sisombat, T. Devaux, L. Haumesser, S. Callé, Contactless deformation of fluid interfaces by acoustic radiation pressure, Sci. Rep. 13, 14703 (2023)","F. Sisombat, T. Devaux, L. Haumesser, S. Callé, Water–air interface deformation by transient acoustic radiation pressure, J. Appl. Phys. 132, 174901 (2022) — journal cover"]},
    keys:["Nonlinear acoustics","Ultrasound","Interface shaping","Interface deformation","Contactless manipulation"],
    projects:"MOURAD (Université de Tours, 2025)",
@@ -76,7 +83,8 @@ const TOPICS = [
          "We then asked whether this funnel could be used to see. Moving to audible sound in air, we built a zero-mass sonic meta-atom: a membrane at the tip of a conical waveguide whose resonance shifts when an object comes close. Scanned over a surface, this probe images its topography without contact, with a lateral resolution of about λ/20 and a depth resolution of about λ/650 (Sci. Adv. 2026).",
          "img:assets/img/radiation-scan.jpg|Sub-wavelength acoustic microscope: images of a wood cross and a rubber triangle",
          "Back in solids, the ANR BEAT project (2022–2025) brought the idea to ultrasonic imaging. During his PhD (2022–2026), Jiacheng Chen designed and built miniature aluminium meta-pillar probes whose grooves convert bulk waves into surface waves, and demonstrated near-field imaging at 500 kHz with a resolution of about 1 mm, 12 times smaller than the wavelength (Phys. Rev. Applied 2026, Editors' Suggestion).",
-         "img:assets/img/eat-schematic.jpg|EAT probe in solids: piezoelectric transducer, grooves and sub-wavelength meta-pillar",
+         "img:assets/img/eat-probe-photo.jpg|Aluminium EAT probe: a sub-wavelength pillar surrounded by concentric grooves",
+         "img:assets/img/eat-solid-imaging.jpg|Near-field ultrasonic imaging of a sub-wavelength test sample (a): normalized energy map (b) and line profiles (c–e) — Chen et al., Phys. Rev. Applied 2026",
          "These probes later inspired the art–science exhibition “Faire apparaître l'invisible” with photographer Daniel Bourry."],
      link:`<a href="dissemination.html#exhibition">See the exhibition →</a>`,
      refs:["J. Chen, L. Haumesser, R. Rouffaud, E. Bok, M. Lethiecq, W. Yuan, O. B. Wright, T. Devaux, Subwavelength ultrasonic imaging by extraordinary transmission in solids, Phys. Rev. Applied 26, 064011 (2026) — Editors' Suggestion","T. Devaux, E. Bok, J. J. Park, S. H. Lee, M. Tomoda, O. Matsuda, O. B. Wright, Subwavelength imaging with a zero-mass sonic meta-atom, Sci. Adv. 12, eadz9172 (2026)","T. Devaux, H. Tozawa, P. H. Otsuka, S. Mezil, M. Tomoda, O. Matsuda, E. Bok, S. H. Lee, O. B. Wright, Giant extraordinary transmission of acoustic waves through a nanowire, Sci. Adv. 6, eaay8507 (2020)"]},
@@ -131,6 +139,25 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelec
   setInterval(() => { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); cap.textContent = im[i].dataset.cap || ""; }, +f.dataset.every || 5000);
 });
 }
+</script>
+<script>
+/* barre des thèmes collante + thème actif */
+(() => {
+  const hd = document.querySelector("header"), bar = document.getElementById("tbar");
+  const setH = () => document.documentElement.style.setProperty("--hh", (hd ? Math.round(hd.getBoundingClientRect().height) : 66) + "px");
+  setH(); addEventListener("resize", setH); if (hd && window.ResizeObserver) new ResizeObserver(setH).observe(hd);
+  const mark = () => {
+    const lim = (hd ? hd.offsetHeight : 66) + (bar ? bar.offsetHeight : 50) + 40;
+    let cur = null;
+    document.querySelectorAll(".topic[id]").forEach(t => { if (t.getBoundingClientRect().top <= lim) cur = t.id; });
+    document.querySelectorAll("#jump a").forEach(a => {
+      const on = cur && a.getAttribute("href") === "#" + cur;
+      a.classList.toggle("on", !!on);
+      if (on && bar.dataset.k !== cur) { bar.dataset.k = cur; const j = a.parentElement; j.scrollTo({left: a.offsetLeft - (j.clientWidth - a.offsetWidth) / 2, behavior: "smooth"}); }
+    });
+  };
+  addEventListener("scroll", mark, {passive: true}); addEventListener("load", mark); setTimeout(mark, 600);
+})();
 </script>
 <script data-goatcounter="https://thibautdevaux.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
